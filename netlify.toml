@@ -1,0 +1,15 @@
+[build]
+  command = "Exit 0"
+  publish = "dist"
+
+[[redirects]]
+  from = "/sitemap"
+  to = "/sitemap.xml"
+  status = 301
+  force = true
+
+[context.production]
+  branch = "main"
+
+[context.deploy-preview]
+  command = "exit 0"

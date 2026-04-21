@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R3HXD45P6Q"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-R3HXD45P6Q");
+    </script>
+      <!-- Meta Pixel Code -->
+    <!-- <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '669643682735641');
+    fbq('track', 'PageView');
+    </script> -->
+    <!-- End Meta Pixel Code -->
+    <!-- Contentsquare tracker -->
+    <script src="https://t.contentsquare.net/uxa/519a5969399cc.js"></script>
+    <!-- Mouseflow tracking snippet -->
+    <script type="text/javascript">
+      window._mfq = window._mfq || [];
+      (function () {
+        var mf = document.createElement("script");
+        mf.type = "text/javascript";
+        mf.defer = true;
+        mf.src = "//cdn.mouseflow.com/projects/384db918-a1e4-44f1-9dee-1424ce20cbef.js";
+        document.getElementsByTagName("head")[0].appendChild(mf);
+      })();
+    </script>
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "vg9l69r3ql");
+    </script>
+    <!--Reddit Pixel Only no Conversion API-->
+    <!-- Reddit Pixel -->
+    <!-- <script>
+    !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','a2_f5m41fzxda6p');rdt('track', 'PageVisit');
+    </script> -->
+    <!-- DO NOT MODIFY UNLESS TO REPLACE A USER IDENTIFIER -->
+    <!-- End Reddit Pixel -->
+
+    <!-- Pinterest verify -->
+    <!-- <meta name="p:domain_verify" content="fe5ebe87c006cb0c5a03f8955b731bbf"/> -->
+      <script>
+        (function () {
+
+          var AB_TESTING_PAUSED = true;
+          var AB_COUNTER_URL = "https://script.google.com/macros/s/AKfycbxJb4GgIDUNWoDe_yUW7UD6oAwiKTZO598kyaPR3CGyD7LR6gzm2-JN6PlCnAR4cFVeNQ/exec";
+          var EXPERIMENT_VERSION = "exp1";
+
+          var VARIANT_KEY = "az_variant_" + EXPERIMENT_VERSION;
+          var VISITOR_KEY = "az_visitor_id";
+
+          var VARIANTS = [
+            { id: "v1", path: "/" },
+            { id: "v2", path: "/r" },
+            { id: "v3", path: "/s" }
+          ];
+
+          function getCookie(name) {
+            var m = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+            return m ? decodeURIComponent(m[2]) : null;
+          }
+
+          function setCookie(name, value, days) {
+            var d = new Date();
+            d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
+            document.cookie =
+              name + "=" + encodeURIComponent(value) +
+              "; expires=" + d.toUTCString() +
+              "; path=/; SameSite=Lax";
+          }
+
+          function getVisitorId() {
+            var existing = localStorage.getItem(VISITOR_KEY) || getCookie(VISITOR_KEY);
+            if (existing) return existing;
+
+            var created =
+              crypto && crypto.randomUUID
+                ? crypto.randomUUID()
+                : "v_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+
+            localStorage.setItem(VISITOR_KEY, created);
+            setCookie(VISITOR_KEY, created, 365);
+            return created;
+          }
+
+          function getStoredVariant() {
+            return localStorage.getItem(VARIANT_KEY) || getCookie(VARIANT_KEY);
+          }
+
+          function storeVariant(v) {
+            localStorage.setItem(VARIANT_KEY, v);
+            setCookie(VARIANT_KEY, v, 365);
+          }
+
+          if (AB_TESTING_PAUSED) {
+            return;
+          }
+
+          var visitorId = getVisitorId();
+          var storedVariant = getStoredVariant();
+          var currentPath = location.pathname;
+
+          // If already assigned locally → enforce it
+          if (storedVariant) {
+            var variantObj = VARIANTS.find(v => v.id === storedVariant);
+            if (variantObj && variantObj.path !== currentPath) {
+              location.replace(variantObj.path);
+              return;
+            }
+          }
+
+          // Ask server for assignment
+          fetch(
+            AB_COUNTER_URL +
+            "?action=assign" +
+            "&visitor=" + encodeURIComponent(visitorId) +
+            "&v=" + encodeURIComponent(EXPERIMENT_VERSION)
+          )
+          .then(r => r.json())
+          .then(data => {
+
+            if (!data.ok) return;
+
+            var assigned = data.variant;
+            storeVariant(assigned);
+
+            var variantObj = VARIANTS.find(v => v.id === assigned);
+
+            if (variantObj && variantObj.path !== currentPath) {
+              location.replace(variantObj.path);
+            }
+
+          })
+          .catch(err => {
+            console.warn("AB assign failed", err);
+          });
+
+        })();
+        </script>
+
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <title>AzuWhat - Smart Whatsapp Automation</title>
+    <meta
+      name="description"
+      content="Capture your expertise from video, voice, docs, or links, and let Azumary turn it into professional outreach ready to post."
+    />
+    <meta name="author" content="Azumary" />
+    <meta property="og:title" content="Azumary - Turn Your Expertise Into Outreach" />
+    <meta
+      property="og:description"
+      content="Stop creating strategies. Start executing it. AI-powered outreach for busy professionals."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Meta Pixel Code -->
+    <!-- <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=669643682735641&ev=PageView&noscript=1"
+    /></noscript> -->
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- LinkedIn Insight Tag -->
+    <!-- <script type="text/javascript">
+      _linkedin_partner_id = "9561601";
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+    </script>
+    <script type="text/javascript">
+      (function (l) {
+        if (!l) {
+          window.lintrk = function (a, b) {
+            window.lintrk.q.push([a, b]);
+          };
+          window.lintrk.q = [];
+        }
+        var s = document.getElementsByTagName("script")[0];
+        var b = document.createElement("script");
+        b.type = "text/javascript";
+        b.async = true;
+        b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+        s.parentNode.insertBefore(b, s);
+      })(window.lintrk);
+    </script>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display: none"
+        alt=""
+        src="https://px.ads.linkedin.com/collect/?pid=9561601&fmt=gif"
+      />
+    </noscript> -->
+  </body>
+</html>
+
